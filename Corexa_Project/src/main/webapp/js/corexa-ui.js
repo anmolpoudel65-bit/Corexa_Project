@@ -32,6 +32,7 @@ function setupProductTabs() {
             if (activePanel) {
                 activePanel.classList.add("active");
             }
+        
         });
     });
 }
