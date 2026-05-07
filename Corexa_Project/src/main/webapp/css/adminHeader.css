@@ -1,0 +1,177 @@
+/* adminHeader.css - Modern Admin Header Styles */
+
+.admin-header {
+    background: var(--bg-card, #ffffff);
+    border-bottom: 1px solid var(--border-light, #e2e8f0);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(4px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Left side - greeting & date */
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.greeting {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.greeting-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted, #64748b);
+}
+
+.admin-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #0f172a, #3b82f6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.date-time {
+    font-size: 0.75rem;
+    color: var(--text-muted, #94a3b8);
+    font-weight: 500;
+}
+
+/* Right side - actions & profile */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted, #64748b);
+    font-size: 1rem;
+    transition: var(--transition, all 0.2s ease);
+    background: #f1f5f9;
+}
+
+.icon-btn:hover {
+    background: var(--accent, #3b82f6);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* User profile */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #f8fafc;
+    padding: 0.5rem 1rem 0.5rem 0.75rem;
+    border-radius: 2.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border-light, #e2e8f0);
+}
+
+.user-profile:hover {
+    background: white;
+    box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
+}
+
+.profile-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent, #3b82f6);
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.profile-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.profile-role {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--accent, #3b82f6);
+}
+
+.dropdown-icon {
+    font-size: 0.75rem;
+    color: var(--text-muted, #94a3b8);
+    transition: transform 0.2s;
+}
+
+.user-profile:hover .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .admin-header {
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .header-right {
+        justify-content: space-between;
+    }
+    
+    .profile-info {
+        display: none;
+    }
+    
+    .user-profile {
+        padding: 0.25rem;
+    }
+    
+    .profile-image {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .greeting-text, .admin-name {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-actions {
+        display: none;
+    }
+}
